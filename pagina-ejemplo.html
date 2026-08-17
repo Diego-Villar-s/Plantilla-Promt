@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diálogo y Desarrollo — Análisis político y ambiental para el Perú</title>
+  <meta name="description" content="Organización peruana sin fines de lucro dedicada al análisis político, ambiental y de gobernanza para el desarrollo sostenible del Perú. Artículos, investigaciones y podcasts.">
+  <meta name="keywords" content="Perú, análisis político, medio ambiente, gobernanza, desarrollo sostenible, Amazonía, minería, deforestación">
+  <meta name="author" content="Diálogo y Desarrollo">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dialogoydesarrollo.org">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Diálogo y Desarrollo — Análisis para el desarrollo sostenible">
+  <meta property="og:description" content="Investigación rigurosa y diálogo plural sobre los desafíos políticos, ambientales y de gobernanza del Perú.">
+  <meta property="og:image" content="https://picsum.photos/seed/dyd-og/1200/630.jpg">
+  <meta property="og:url" content="https://dialogoydesarrollo.org">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="Diálogo y Desarrollo">
+
+  <!-- Google Fonts con display swap para rendimiento -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bosque: '#1a472a',
+            'bosque-light': '#2a6a40',
+            marino: '#0f3460',
+            'marino-deep': '#0a2340',
+            hueso: '#faf9f6',
+            oscuro: '#2d2d2d',
+            terracota: '#c75b39',
+            'terracota-light': '#d97a5c',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ===== VARIABLES DE DISEÑO ===== */
+    :root {
+      --bosque: #1a472a;
+      --marino: #0f3460;
+      --hueso: #faf9f6;
+      --oscuro: #2d2d2d;
+      --terracota: #c75b39;
+      --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      --shadow-card-hover: 0 8px 24px rgba(0,0,0,0.08), 0 16px 40px rgba(0,0,0,0.06);
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ===== BASE ===== */
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { overflow-x: hidden; }
+    ::selection { background: var(--terracota); color: var(--hueso); }
+
+    /* ===== SKIP LINK (accesibilidad) ===== */
+    .skip-link {
+      position: absolute; top: -100%; left: 50%; transform: translateX(-50%);
+      background: var(--bosque); color: var(--hueso);
+      padding: 0.75rem 1.5rem; border-radius: 0 0 0.5rem 0.5rem;
+      font-weight: 600; font-size: 0.875rem; z-index: 200;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ===== HEADER ===== */
+    #site-header.scrolled {
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    }
+
+    /* ===== NAVEGACIÓN ===== */
+    .nav-link {
+      position: relative; padding: 0.5rem 0.75rem; font-size: 0.875rem;
+      font-weight: 500; color: var(--oscuro); transition: color 0.25s var(--ease);
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px;
+      background: var(--terracota); transition: width 0.3s var(--ease), left 0.3s var(--ease);
+    }
+    .nav-link:hover { color: var(--bosque); }
+    .nav-link:hover::after { width: 100%; left: 0; }
+
+    .mobile-link {
+      display: block; padding: 0.875rem 1rem; font-weight: 500; color: var(--oscuro);
+      border-radius: 0.5rem; transition: all 0.2s var(--ease);
+    }
+    .mobile-link:hover { background: rgba(26,71,42,0.06); color: var(--bosque); padding-left: 1.25rem; }
+
+    /* ===== HAMBURGUESA ANIMADA ===== */
+    .hamburger-line {
+      display: block; width: 22px; height: 2px; background: var(--bosque);
+      border-radius: 2px; transition: all 0.35s var(--ease);
+      transform-origin: center;
+    }
+    .menu-open .hamburger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-open .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .menu-open .hamburger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* ===== BADGES DE CATEGORÍA ===== */
+    .badge { display: inline-block; padding: 0.2rem 0.65rem; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 9999px; }
+    .badge-politica { background: rgba(15,52,96,0.12); color: var(--marino); }
+    .badge-medio-ambiente { background: rgba(26,71,42,0.12); color: var(--bosque); }
+    .badge-gobernanza { background: rgba(199,91,57,0.12); color: var(--terracota); }
+    .badge-cultura { background: rgba(109,40,217,0.12); color: #6d28d9; }
+
+    /* ===== TARJETAS DE ARTÍCULO ===== */
+    .article-card {
+      background: var(--hueso); border-radius: 0.75rem; overflow: hidden;
+      box-shadow: var(--shadow-card); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .article-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card-hover); }
+    .article-card-img { overflow: hidden; aspect-ratio: 16/10; }
+    .article-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .article-card:hover .article-card-img img { transform: scale(1.06); }
+
+    /* ===== EPISODIO PODCAST ===== */
+    .podcast-ep {
+      background: rgba(250,249,246,0.05); border: 1px solid rgba(250,249,246,0.1);
+      border-radius: 0.75rem; padding: 1.25rem; transition: all 0.3s var(--ease);
+    }
+    .podcast-ep:hover { background: rgba(250,249,246,0.09); border-color: rgba(250,249,246,0.18); }
+
+    /* ===== GALERÍA / REPORTAJES ===== */
+    .reportaje-card { position: relative; border-radius: 0.75rem; overflow: hidden; cursor: pointer; }
+    .reportaje-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+    .reportaje-card:hover img { transform: scale(1.08); }
+    .reportaje-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.15) 55%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem;
+      transition: background 0.35s var(--ease);
+    }
+    .reportaje-card:hover .reportaje-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.25) 65%, transparent 100%);
+    }
+
+    /* ===== BARRA DE BÚSQUEDA ===== */
+    .search-bar {
+      background: rgba(45,45,45,0.06); border: 1px solid rgba(45,45,45,0.1);
+      border-radius: 0.5rem; padding: 0.4rem 0.75rem; font-size: 0.8125rem;
+      transition: all 0.25s var(--ease); width: 180px;
+    }
+    .search-bar:focus { width: 240px; border-color: var(--bosque); background: white; outline: none; box-shadow: 0 0 0 3px rgba(26,71,42,0.12); }
+    .search-bar::placeholder { color: rgba(45,45,45,0.4); }
+
+    /* ===== FOCUS VISIBLE (WCAG 2.1 AA) ===== */
+    :focus-visible { outline: 2px solid var(--bosque); outline-offset: 2px; border-radius: 2px; }
+    .bg-marino :focus-visible, .bg-bosque :focus-visible, .bg-oscuro :focus-visible { outline-color: var(--terracota-light); }
+
+    /* ===== ANIMACIONES ===== */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(199,91,57,0.3); } 50% { box-shadow: 0 0 0 8px rgba(199,91,57,0); } }
+    .anim-fade-up { animation: fadeInUp 0.55s var(--ease) both; }
+    .anim-fade { animation: fadeIn 0.4s ease both; }
+    .anim-slide-down { animation: slideDown 0.3s ease both; }
+
+    /* Stagger para tarjetas */
+    .stagger > *:nth-child(1) { animation-delay: 0ms; }
+    .stagger > *:nth-child(2) { animation-delay: 70ms; }
+    .stagger > *:nth-child(3) { animation-delay: 140ms; }
+    .stagger > *:nth-child(4) { animation-delay: 210ms; }
+    .stagger > *:nth-child(5) { animation-delay: 280ms; }
+    .stagger > *:nth-child(6) { animation-delay: 350ms; }
+
+    /* Toast de notificación */
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+      padding: 0.875rem 1.5rem; border-radius: 0.75rem;
+      font-size: 0.875rem; font-weight: 500; z-index: 100;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      animation: slideDown 0.35s ease both;
+    }
+    .toast-success { background: var(--bosque); color: var(--hueso); }
+    .toast-info { background: var(--marino); color: var(--hueso); }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: var(--hueso); }
+    ::-webkit-scrollbar-thumb { background: rgba(45,45,45,0.18); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(45,45,45,0.3); }
+
+    /* ===== REDUCCIÓN DE MOVIMIENTO ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+      }
+      .article-card:hover { transform: none; }
+      .article-card:hover .article-card-img img,
+      .reportaje-card:hover img { transform: none; }
+    }
+
+    /* Utilidad: línea de truncado */
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+
+<body class="bg-hueso font-sans text-oscuro antialiased">
+
+  <!-- Skip link para accesibilidad -->
+  <a href="#main-content" class="skip-link">Ir al contenido principal</a>
+
+  <!-- ============================
+       HEADER / NAVBAR FIJO
+       ============================ -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 lg:h-[4.5rem]">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group z-10" aria-label="Diálogo y Desarrollo — Inicio">
+          <div class="w-10 h-10 rounded-lg bg-bosque flex items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-2deg]">
+            <svg class="w-5 h-5 text-hueso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="block font-serif font-bold text-bosque text-[0.95rem] lg:text-base tracking-tight">Diálogo y Desarrollo</span>
+            <span class="block text-[0.6rem] text-marino tracking-[0.15em] uppercase font-medium mt-0.5">Análisis &amp; Desarrollo</span>
+          </div>
+        </a>
+
+        <!-- Enlaces de navegación (escritorio) -->
+        <ul class="hidden xl:flex items-center gap-1" role="menubar">
+          <li role="none"><a href="#hero" class="nav-link" role="menuitem">Inicio</a></li>
+          <li role="none"><a href="#publicaciones" class="nav-link" role="menuitem">Actualidad</a></li>
+          <li role="none"><a href="#podcasts" class="nav-link" role="menuitem">Podcasts</a></li>
+          <li role="none"><a href="#reportajes" class="nav-link" role="menuitem">Reportajes</a></li>
+          <li role="none"><a href="#about" class="nav-link" role="menuitem">Sobre Nosotros</a></li>
+          <li role="none"><a href="#contacto" class="nav-link" role="menuitem">Contacto</a></li>
+        </ul>
+
+        <!-- Barra de búsqueda + CTA (escritorio) -->
+        <div class="hidden xl:flex items-center gap-4">
+          <div class="relative">
+            <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-oscuro/35 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="search-bar pl-8" placeholder="Buscar..." aria-label="Buscar en el sitio">
+          </div>
+          <a href="#publicaciones" class="px-5 py-2.5 bg-terracota text-hueso text-sm font-semibold rounded-lg hover:bg-terracota-light transition-colors duration-200 shadow-sm shadow-terracota/20">Explorar</a>
+        </div>
+
+        <!-- Botón hamburguesa (móvil/tablet) -->
+        <button id="menu-toggle" class="xl:hidden relative w-10 h-10 flex flex-col items-center justify-center gap-[6px] rounded-lg hover:bg-bosque/5 transition-colors z-10" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú de navegación">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+
+      <!-- Menú móvil -->
+      <div id="mobile-menu" class="xl:hidden hidden overflow-hidden transition-all duration-400" role="menu">
+        <div class="py-4 border-t border-bosque/8 space-y-1">
+          <a href="#hero" class="mobile-link" role="menuitem">Inicio</a>
+          <a href="#publicaciones" class="mobile-link" role="menuitem">Actualidad</a>
+          <a href="#podcasts" class="mobile-link" role="menuitem">Podcasts</a>
+          <a href="#reportajes" class="mobile-link" role="menuitem">Reportajes</a>
+          <a href="#about" class="mobile-link" role="menuitem">Sobre Nosotros</a>
+          <a href="#contacto" class="mobile-link" role="menuitem">Contacto</a>
+          <!-- Barra de búsqueda en móvil -->
+          <div class="pt-3 px-1">
+            <div class="relative">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-oscuro/35 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" class="w-full pl-10 pr-4 py-2.5 bg-oscuro/5 border border-oscuro/10 rounded-lg text-sm focus:outline-none focus:border-bosque focus:ring-2 focus:ring-bosque/15 transition-all" placeholder="Buscar publicaciones..." aria-label="Buscar en el sitio">
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ============================
+         HERO SECTION
+         ============================ -->
+    <section id="hero" class="relative min-h-[92vh] lg:min-h-screen flex items-center overflow-hidden" aria-label="Bienvenida">
+      <!-- Imagen de fondo -->
+      <div class="absolute inset-0">
+        <img src="https://picsum.photos/seed/peru-andes-hero/1920/1080.jpg" alt="Paisaje andino del Perú al amanecer con montañas y comunidades rurales" class="w-full h-full object-cover" loading="eager">
+      </div>
+      <!-- Overlay con gradiente multicapa -->
+      <div class="absolute inset-0 bg-gradient-to-br from-bosque/85 via-bosque/65 to-marino/80"></div>
+      <!-- Patrón decorativo sutil -->
+      <div class="absolute inset-0 opacity-[0.035]" style="background-image:url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/svg%3E')" aria-hidden="true"></div>
+
+      <!-- Contenido -->
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center pt-20">
+        <p class="inline-flex items-center gap-2 px-4 py-1.5 mb-8 text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase text-hueso/85 border border-hueso/25 rounded-full backdrop-blur-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-terracota-light animate-pulse"></span>
+          Investigación &middot; Propuestas &middot; Diálogo
+        </p>
+        <h1 class="font-serif font-black text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] text-hueso leading-[1.08] mb-7 tracking-tight">
+          Análisis para el<br>
+          <span class="text-terracota-light">desarrollo sostenible</span>
+        </h1>
+        <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-hueso/75 leading-relaxed mb-10 font-light">
+          Artículos, investigaciones y conversaciones sobre política y medio ambiente en el Perú. Pensamiento crítico para la acción informada.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#publicaciones" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-terracota text-hueso font-semibold rounded-xl hover:bg-terracota-light transition-all duration-250 shadow-lg shadow-terracota/25 hover:shadow-xl hover:shadow-terracota/30 hover:-translate-y-0.5">
+            Explorar contenido
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+          </a>
+          <a href="#podcasts" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 border-2 border-hueso/30 text-hueso font-semibold rounded-xl hover:bg-hueso/10 hover:border-hueso/50 transition-all duration-250 backdrop-blur-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            Escuchar podcasts
+          </a>
+        </div>
+
+        <!-- Indicadores temáticos -->
+        <div class="mt-16 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-hueso/50 text-xs font-medium tracking-wide uppercase">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-terracota-light/70"></span>Política</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400/70"></span>Medio Ambiente</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400/70"></span>Gobernanza</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400/70"></span>Cultura</span>
+        </div>
+      </div>
+
+      <!-- Indicador de scroll -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10" aria-hidden="true">
+        <div class="w-6 h-10 border-2 border-hueso/30 rounded-full flex justify-center pt-2">
+          <div class="w-1 h-2.5 bg-hueso/60 rounded-full animate-bounce"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         ÚLTIMAS PUBLICACIONES
+         ============================ -->
+    <section id="publicaciones" class="py-16 sm:py-20 lg:py-28" aria-label="Últimas publicaciones">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Encabezado de sección -->
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 lg:mb-16">
+          <div>
+            <p class="text-terracota font-semibold text-xs sm:text-sm tracking-[0.18em] uppercase mb-2">Investigación y opinión</p>
+            <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-bosque leading-tight">Últimas Publicaciones</h2>
+          </div>
+          <!-- Filtros de categoría -->
+          <div id="filter-bar" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar publicaciones por categoría">
+            <button class="filter-btn active" data-cat="todas">Todas</button>
+            <button class="filter-btn" data-cat="politica">Política</button>
+            <button class="filter-btn" data-cat="medio-ambiente">Medio Ambiente</button>
+            <button class="filter-btn" data-cat="gobernanza">Gobernanza</button>
+            <button class="filter-btn" data-cat="cultura">Cultura</button>
+          </div>
+        </div>
+
+        <!-- Grid de artículos (renderizado dinámico) -->
+        <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 stagger" aria-live="polite" aria-label="Lista de artículos">
+          <!-- Artículos insertados por JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         PODCASTS
+         ============================ -->
+    <section id="podcasts" class="py-16 sm:py-20 lg:py-28 bg-marino relative overflow-hidden" aria-label="Podcasts">
+      <!-- Patrón decorativo -->
+      <div class="absolute inset-0 opacity-[0.025]" style="background-image:url('data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\'%3E%3Cpath d=\'M0 40L40 0H20L0 20M40 40V20L20 40\'/%3E%3C/g%3E%3C/svg%3E')" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
+
+          <!-- Columna izquierda: info -->
+          <div class="lg:col-span-2 lg:sticky lg:top-28">
+            <p class="text-terracota-light font-semibold text-xs sm:text-sm tracking-[0.18em] uppercase mb-2">Escucha y reflexiona</p>
+            <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-hueso leading-tight mb-5">Podcasts</h2>
+            <p class="text-hueso/65 text-base sm:text-lg font-light leading-relaxed mb-8">Conversaciones con investigadores, activistas y tomadores de decisiones sobre la coyuntura política y ambiental del Perú.</p>
+            <!-- Decoración de ondas de audio -->
+            <div class="flex items-end gap-1 h-10" aria-hidden="true">
+              <div class="w-1.5 bg-terracota/50 rounded-full animate-pulse" style="height:40%;animation-delay:0ms"></div>
+              <div class="w-1.5 bg-terracota/60 rounded-full animate-pulse" style="height:70%;animation-delay:150ms"></div>
+              <div class="w-1.5 bg-terracota/70 rounded-full animate-pulse" style="height:100%;animation-delay:300ms"></div>
+              <div class="w-1.5 bg-terracota/80 rounded-full animate-pulse" style="height:55%;animation-delay:450ms"></div>
+              <div class="w-1.5 bg-terracota/60 rounded-full animate-pulse" style="height:85%;animation-delay:600ms"></div>
+              <div class="w-1.5 bg-terracota/50 rounded-full animate-pulse" style="height:45%;animation-delay:750ms"></div>
+              <div class="w-1.5 bg-terracota/40 rounded-full animate-pulse" style="height:65%;animation-delay:900ms"></div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: episodios -->
+          <div class="lg:col-span-3 space-y-5" id="podcasts-list">
+            <!-- Episodios insertados por JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         REPORTAJES MULTIMEDIA
+         ============================ -->
+    <section id="reportajes" class="py-16 sm:py-20 lg:py-28" aria-label="Reportajes multimedia">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <p class="text-terracota font-semibold text-xs sm:text-sm tracking-[0.18em] uppercase mb-2">Historias visuales en profundidad</p>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-bosque leading-tight">Reportajes Multimedia</h2>
+          <p class="mt-4 max-w-xl mx-auto text-oscuro/60 text-base sm:text-lg font-light">Crónicas visuales que documentan las tensiones entre extractivismo, comunidad y territorio en el Perú.</p>
+        </div>
+
+        <!-- Galería grid con alturas mixtas (masonry-like) -->
+        <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 auto-rows-[200px] md:auto-rows-[220px]">
+          <!-- Reportajes insertados por JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         SOBRE NOSOTROS (breve)
+         ============================ -->
+    <section id="about" class="py-16 sm:py-20 lg:py-24 bg-bosque relative overflow-hidden" aria-label="Sobre nosotros">
+      <div class="absolute inset-0 opacity-[0.04]" style="background-image:url('data:image/svg+xml,%3Csvg width=\'100\' height=\'100\' viewBox=\'0 0 100 100\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'40\' fill=\'none\' stroke=\'%23ffffff\' stroke-width=\'0.8\' stroke-dasharray=\'4 8\'/%3E%3C/svg%3E')" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div>
+            <p class="text-terracota-light font-semibold text-xs sm:text-sm tracking-[0.18em] uppercase mb-2">Quiénes somos</p>
+            <h2 class="font-serif font-bold text-3xl sm:text-4xl text-hueso leading-tight mb-6">Diálogo para la acción informada</h2>
+            <p class="text-hueso/75 leading-relaxed mb-5">Somos una organización peruana sin fines de lucro que genera investigación rigurosa y espacios de diálogo plural sobre los desafíos del desarrollo. Nuestro trabajo conecta la academia con la ciudadanía y las decisiones públicas.</p>
+            <p class="text-hueso/75 leading-relaxed mb-8">Desde 2018, hemos publicado más de 140 análisis, organizado 25 foros nacionales y contribuido a la formulación de 6 políticas públicas regionales sobre medio ambiente y gobernanza.</p>
+            <a href="#" class="inline-flex items-center gap-2 text-terracota-light font-semibold hover:text-terracota-light/80 transition-colors text-sm group">
+              Conocer más sobre nuestro equipo
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <!-- Estadísticas -->
+          <div class="grid grid-cols-2 gap-6">
+            <div class="bg-hueso/8 border border-hueso/10 rounded-xl p-6 text-center backdrop-blur-sm">
+              <p class="font-serif font-bold text-4xl sm:text-5xl text-terracota-light counter" data-target="147">0</p>
+              <p class="mt-2 text-hueso/60 text-sm font-medium">Publicaciones</p>
+            </div>
+            <div class="bg-hueso/8 border border-hueso/10 rounded-xl p-6 text-center backdrop-blur-sm">
+              <p class="font-serif font-bold text-4xl sm:text-5xl text-terracota-light counter" data-target="52">0</p>
+              <p class="mt-2 text-hueso/60 text-sm font-medium">Episodios</p>
+            </div>
+            <div class="bg-hueso/8 border border-hueso/10 rounded-xl p-6 text-center backdrop-blur-sm">
+              <p class="font-serif font-bold text-4xl sm:text-5xl text-terracota-light counter" data-target="38">0</p>
+              <p class="mt-2 text-hueso/60 text-sm font-medium">Investigadores</p>
+            </div>
+            <div class="bg-hueso/8 border border-hueso/10 rounded-xl p-6 text-center backdrop-blur-sm">
+              <p class="font-serif font-bold text-4xl sm:text-5xl text-terracota-light counter" data-target="6">0</p>
+              <p class="mt-2 text-hueso/60 text-sm font-medium">Políticas aportadas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================
+       FOOTER
+       ============================ -->
+  <footer id="contacto" class="bg-oscuro text-hueso/80 pt-16 pb-8" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- 4 columnas -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-14">
+
+        <!-- Columna 1: Logo y misión -->
+        <div class="sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-lg bg-bosque flex items-center justify-center">
+              <svg class="w-5 h-5 text-hueso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span class="font-serif font-bold text-hueso text-base">DyD</span>
+          </div>
+          <p class="text-sm leading-relaxed mb-4">Diálogo y Desarrollo promueve el análisis riguroso y el diálogo plural sobre política, medio ambiente y gobernanza en el Perú.</p>
+          <p class="text-xs text-hueso/40">Lima, Perú &middot; RUC 20512345678</p>
+        </div>
+
+        <!-- Columna 2: Links rápidos -->
+        <div>
+          <h3 class="font-semibold text-hueso text-sm uppercase tracking-wider mb-5">Navegación</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#publicaciones" class="hover:text-terracota-light transition-colors">Actualidad</a></li>
+            <li><a href="#podcasts" class="hover:text-terracota-light transition-colors">Podcasts</a></li>
+            <li><a href="#reportajes" class="hover:text-terracota-light transition-colors">Reportajes</a></li>
+            <li><a href="#about" class="hover:text-terracota-light transition-colors">Sobre Nosotros</a></li>
+            <li><a href="#" class="hover:text-terracota-light transition-colors">Equipo</a></li>
+            <li><a href="#contacto" class="hover:text-terracota-light transition-colors">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Categorías -->
+        <div>
+          <h3 class="font-semibold text-hueso text-sm uppercase tracking-wider mb-5">Categorías</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#" class="hover:text-terracota-light transition-colors">Política y reforma</a></li>
+            <li><a href="#" class="hover:text-terracota-light transition-colors">Medio ambiente</a></li>
+            <li><a href="#" class="hover:text-terracota-light transition-colors">Gobernanza</a></li>
+            <li><a href="#" class="hover:text-terracota-light transition-colors">Derechos indígenas</a></li>
+            <li><a href="#" class="hover:text-terracota-light transition-colors">Minería y territorio</a></li>
+            <li><a href="#" class="hover:text-terracota-light transition-colors">Cultura y memoria</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Redes + Newsletter -->
+        <div>
+          <h3 class="font-semibold text-hueso text-sm uppercase tracking-wider mb-5">Síguenos</h3>
+          <div class="flex items-center gap-3 mb-6">
+            <a href="#" class="w-9 h-9 rounded-lg bg-hueso/8 flex items-center justify-center hover:bg-terracota/20 hover:text-terracota-light transition-all" aria-label="Twitter / X">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.425 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-hueso/8 flex items-center justify-center hover:bg-terracota/20 hover:text-terracota-light transition-all" aria-label="LinkedIn">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.139 1.45-2.139 2.935v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM6.811 20.452H3.863V9h2.948v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-hueso/8 flex items-center justify-center hover:bg-terracota/20 hover:text-terracota-light transition-all" aria-label="YouTube">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.504 3.545 12 3.545 12 3.545s-7.504 0-9.376.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.504 0 9.376-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-hueso/8 flex items-center justify-center hover:bg-terracota/20 hover:text-terracota-light transition-all" aria-label="Spotify">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.744-6.36-2.101-10.561-1.14-.42.12-.78-.12-.9-.54-.12-.42.12-.78.54-.9 4.62-1.02 8.58-.54 11.761 1.44.36.18.48.66.18 1.02zm1.44-3.3c-.3.42-.84.54-1.26.24-3.24-1.98-8.16-2.58-12.001-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14 4.38-1.32 9.841-.66 13.562 1.56.42.18.54.78.24 1.32zm.18-3.48c-3.901-2.34-10.501-2.52-14.402-1.38-.6.18-1.2-.18-1.38-.78-.18-.6.18-1.2.78-1.38 4.44-1.32 11.702-1.08 16.202 1.56.54.3.72 1.02.42 1.56-.3.48-1.02.66-1.62.42z"/></svg>
+            </a>
+          </div>
+          <!-- Newsletter -->
+          <h3 class="font-semibold text-hueso text-sm uppercase tracking-wider mb-3">Boletín semanal</h3>
+          <p class="text-sm mb-3">Cada viernes, análisis de la coyuntura en tu correo.</p>
+          <form id="newsletter-form" novalidate class="space-y-2.5">
+            <label for="nl-email" class="sr-only">Correo electrónico</label>
+            <input id="nl-email" type="email" required placeholder="tu@correo.org" autocomplete="email" class="w-full px-3.5 py-2.5 bg-hueso/8 border border-hueso/15 rounded-lg text-hueso placeholder:text-hueso/35 text-sm focus:outline-none focus:border-terracota focus:ring-1 focus:ring-terracota transition-all">
+            <button type="submit" class="w-full px-3.5 py-2.5 bg-terracota text-hueso font-semibold text-sm rounded-lg hover:bg-terracota-light transition-colors">Suscribirme</button>
+            <div id="nl-msg" class="text-xs hidden" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Línea inferior -->
+      <div class="border-t border-hueso/8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-hueso/40">
+        <p>&copy; 2026 Diálogo y Desarrollo. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-5">
+          <a href="#" class="hover:text-hueso transition-colors">Política de privacidad</a>
+          <a href="#" class="hover:text-hueso transition-colors">Términos</a>
+          <a href="#" class="hover:text-hueso transition-colors">Accesibilidad</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contenedor para toasts -->
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] pointer-events-none" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       DIALOGO Y DESARROLLO — JavaScript principal (Vanilla JS)
+       ============================================================ */
+
+    // ─── DATOS DE CONTENIDO ───
+    const ARTICULOS = [
+      {
+        id: 1,
+        titulo: "Espinar bajo tensión: la minería y el límite del consentimiento social",
+        categoria: "medio-ambiente",
+        extracto: "Las comunidades campesinas de Espinar enfrentan la expansión del proyecto Tintaya-Antapaccay. ¿Es posible conciliar la inversión minera con los derechos colectivos del territorio?",
+        autor: "Carolina Mendoza",
+        fecha: "2025-06-10",
+        tiempoLectura: 8,
+        imagen: "https://picsum.photos/seed/espinar-min/640/400.jpg"
+      },
+      {
+        id: 2,
+        titulo: "La reforma política que el Perú posterga: descentralización y representación",
+        categoria: "politica",
+        extracto: "A cuatro décadas del retorno a la democracia, el sistema de representación peruano muestra signos de agotamiento estructural que demandan una reforma de fondo.",
+        autor: "Raúl Castro",
+        fecha: "2025-06-03",
+        tiempoLectura: 12,
+        imagen: "https://picsum.photos/seed/reforma-peru/640/400.jpg"
+      },
+      {
+        id: 3,
+        titulo: "Madre de Dios: deforestación silenciosa en la frontera amazónica",
+        categoria: "medio-ambiente",
+        extracto: "La minería ilegal y la expansión ganadera devoran el bosque seco tropical más amenazado del Perú. Un diagnóstico basado en datos satelitales actualizados.",
+        autor: "Luciana Pacheco",
+        fecha: "2025-05-27",
+        tiempoLectura: 10,
+        imagen: "https://picsum.photos/seed/madre-dios-def/640/400.jpg"
+      },
+      {
+        id: 4,
+        titulo: "Gobernanza del agua en los Andes: privatización versus gestión comunitaria",
+        categoria: "gobernanza",
+        extracto: "Los conflictos por el recurso hídrico en las cuencas altas revelan la tensión entre modelos de gestión excluyentes y sistemas ancestrales de distribución.",
+        autor: "Jorge Villanueva",
+        fecha: "2025-05-20",
+        tiempoLectura: 9,
+        imagen: "https://picsum.photos/seed/agua-andes/640/400.jpg"
+      },
+      {
+        id: 5,
+        titulo: "Indígenas amazónicos y el Estado: la deuda pendiente de la consulta previa",
+        categoria: "gobernanza",
+        extracto: "A pesar de la legislación vigente, la consulta previa sigue siendo más formalidad que práctica real. Analizamos cinco casos donde el mecanismo fracasó.",
+        autor: "Ana Quispe",
+        fecha: "2025-05-13",
+        tiempoLectura: 11,
+        imagen: "https://picsum.photos/seed/consulta-prev/640/400.jpg"
+      },
+      {
+        id: 6,
+        titulo: "Integridad electoral en el Perú: vulnerabilidades y reformas necesarias",
+        categoria: "politica",
+        extracto: "El sistema electoral peruano enfrenta desafíos de legitimidad. Desde el financiamiento de partidos hasta la vulnerabilidad del voto electrónico.",
+        autor: "Miguel Torres",
+        fecha: "2025-05-06",
+        tiempoLectura: 7,
+        imagen: "https://picsum.photos/seed/electoral-peru/640/400.jpg"
+      }
+    ];
+
+    const PODCASTS = [
+      {
+        id: 1,
+        titulo: "La política del agua: conflictos hídricos en la sierra sur",
+        descripcion: "Conversación con Jorge Villanueva sobre las comunidades de Arequipa y Cusco que defienden sus fuentes de agua frente a proyectos mineros en cabeceras de cuenca.",
+        duracion: "34:12",
+        fecha: "2025-06-06",
+        numero: "EP. 24"
+      },
+      {
+        id: 2,
+        titulo: "Minería y comunidad: voces desde Espinar",
+        descripcion: "Carolina Mendoza comparte sus hallazgos tras tres años de trabajo de campo en las comunidades afectadas por la expansión minera en la provincia del Cusco.",
+        duracion: "28:45",
+        fecha: "2025-05-30",
+        numero: "EP. 23"
+      },
+      {
+        id: 3,
+        titulo: "Amazonía en crisis: deforestación, narcotráfico y abandono estatal",
+        descripcion: "Luciana Pacheco y un invitado especial analizan la encrucijada de Madre de Dios y Ucayali con datos inéditos de monitoreo satelital y trabajo de campo.",
+        duracion: "41:08",
+        fecha: "2025-05-23",
+        numero: "EP. 22"
+      }
+    ];
+
+    const REPORTAJES = [
+      { id: 1, titulo: "Bajo el cielo de cobre", subtitulo: "Fotografía", pie: "Comunidades que conviven con la minería a tajo abierto en la sierra sur del Perú.", imagen: "https://picsum.photos/seed/cielo-cobre/800/1000.jpg", tall: true },
+      { id: 2, titulo: "El río que se pierde", subtitulo: "Documental", pie: "El río Ilave desde su nacimiento hasta su desaparición por contaminación minera.", imagen: "https://picsum.photos/seed/rio-pierde/800/600.jpg", tall: false },
+      { id: 3, titulo: "Voces de la consulta", subtitulo: "Serie audiovisual", pie: "Líderes indígenas que exigieron consulta previa y encontraron muros burocráticos.", imagen: "https://picsum.photos/seed/voces-cons/800/600.jpg", tall: false },
+      { id: 4, titulo: "Fronteras invisibles", subtitulo: "Investigación", pie: "Tráfico de tierra y desplazamiento forzado en la frontera Colombia-Perú-Ecuador.", imagen: "https://picsum.photos/seed/fronteras-inv/800/1000.jpg", tall: true },
+      { id: 5, titulo: "Semillas de resistencia", subtitulo: "Fotografía", pie: "Bancos de semillas comunitarios en la sierra central como respuesta al cambio climático.", imagen: "https://picsum.photos/seed/semillas-res/800/600.jpg", tall: false },
+      { id: 6, titulo: "La ciudad que se traga el río", subtitulo: "Ensayo visual", pie: "Crecimiento urbano de Lima y la pérdida del valle del Rímac, en imágenes aéreas.", imagen: "https://picsum.photos/seed/lima-rimac/800/600.jpg", tall: false }
+    ];
+
+    // ─── UTILIDADES ───
+
+    const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+    function fmtFecha(iso) {
+      const d = new Date(iso + 'T00:00:00');
+      return `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`;
+    }
+
+    const CAT_LABELS = { politica: 'Política', 'medio-ambiente': 'Medio Ambiente', gobernanza: 'Gobernanza', cultura: 'Cultura' };
+
+    function showToast(msg, type = 'info', duration = 4000) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type} pointer-events-auto`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(-50%) translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, duration);
+    }
+
+    // ─── 1. MENÚ MÓVIL ───
+    function initMenu() {
+      const toggle = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      if (!toggle || !menu) return;
+
+      function openMenu() {
+        menu.classList.remove('hidden');
+        menu.style.maxHeight = menu.scrollHeight + 'px';
+        toggle.classList.add('menu-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Cerrar menú de navegación');
+      }
+
+      function closeMenu() {
+        menu.style.maxHeight = '0px';
+        toggle.classList.remove('menu-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menú de navegación');
+        setTimeout(() => menu.classList.add('hidden'), 400);
+      }
+
+      toggle.addEventListener('click', () => {
+        (toggle.getAttribute('aria-expanded') === 'true') ? closeMenu() : openMenu();
+      });
+
+      // Cerrar al navegar
+      menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+      // Cerrar con Escape
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+    }
+
+    // ─── 2. HEADER CON SCROLL ───
+    function initHeaderScroll() {
+      const header = document.getElementById('site-header');
+      if (!header) return;
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+    // ─── 3. ARTÍCULOS: RENDERIZADO Y FILTRADO ───
+    let filtroActivo = 'todas';
+
+    function renderArticulos(filtro) {
+      const grid = document.getElementById('articles-grid');
+      if (!grid) return;
+
+      const lista = filtro === 'todas'
+        ? ARTICULOS
+        : ARTICULOS.filter(a => a.categoria === filtro);
+
+      if (!lista.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-20"><p class="text-oscuro/40 text-lg">No hay publicaciones en esta categoría.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = lista.map(a => `
+        <article class="article-card anim-fade-up" aria-labelledby="art-${a.id}">
+          <div class="article-card-img">
+            <img src="${a.imagen}" alt="Ilustración del artículo: ${a.titulo}" loading="lazy">
+          </div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="badge badge-${a.categoria}">${CAT_LABELS[a.categoria]}</span>
+              <span class="text-[0.7rem] text-oscuro/45">${a.tiempoLectura} min de lectura</span>
+            </div>
+            <h3 id="art-${a.id}" class="font-serif font-bold text-lg sm:text-xl text-bosque leading-snug mb-2.5 line-clamp-2">${a.titulo}</h3>
+            <p class="text-sm text-oscuro/65 leading-relaxed mb-4 line-clamp-2">${a.extracto}</p>
+            <div class="flex items-center justify-between text-xs text-oscuro/45">
+              <span class="font-medium">${a.autor}</span>
+              <time datetime="${a.fecha}">${fmtFecha(a.fecha)}</time>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function initFiltros() {
+      const bar = document.getElementById('filter-bar');
+      if (!bar) return;
+
+      // Estilos de los botones de filtro
+      const style = document.createElement('style');
+      style.textContent = `
+        .filter-btn {
+          padding: 0.4rem 1rem; font-size: 0.75rem; font-weight: 600;
+          color: var(--oscuro); background: transparent;
+          border: 1.5px solid rgba(45,45,45,0.18); border-radius: 9999px;
+          cursor: pointer; transition: all 0.25s var(--ease); white-space: nowrap;
+        }
+        .filter-btn:hover { border-color: var(--bosque); color: var(--bosque); }
+        .filter-btn.active { background: var(--bosque); color: var(--hueso); border-color: var(--bosque); }
+      `;
+      document.head.appendChild(style);
+
+      bar.addEventListener('click', e => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        const cat = btn.dataset.cat;
+        if (cat === filtroActivo) return;
+        bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filtroActivo = cat;
+        renderArticulos(cat);
+      });
+    }
+
+    // ─── 4. PODCASTS ───
+    function renderPodcasts() {
+      const list = document.getElementById('podcasts-list');
+      if (!list) return;
+
+      list.innerHTML = PODCASTS.map(ep => `
+        <div class="podcast-ep" id="ep-${ep.id}">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+            <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-terracota/15 flex items-center justify-center relative">
+              <svg class="w-6 h-6 text-terracota-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+              <span class="absolute -top-1.5 -right-1.5 text-[0.5rem] font-bold text-terracota-light bg-marino px-1.5 py-0.5 rounded-full">${ep.numero}</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-hueso font-serif font-bold text-base sm:text-lg leading-snug mb-1.5">${ep.titulo}</h3>
+              <p class="text-hueso/55 text-sm leading-relaxed line-clamp-2 mb-3">${ep.descripcion}</p>
+              <div class="flex items-center gap-4 flex-wrap">
+                <button class="play-btn inline-flex items-center gap-2 px-5 py-2 bg-terracota text-hueso text-sm font-semibold rounded-lg hover:bg-terracota-light transition-colors" data-id="${ep.id}" data-titulo="${ep.titulo}" aria-label="Escuchar ${ep.titulo}">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg>
+                  Escuchar
+                </button>
+                <span class="text-hueso/35 text-xs flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  ${ep.duracion}
+                </span>
+                <time class="text-hueso/35 text-xs" datetime="${ep.fecha}">${fmtFecha(ep.fecha)}</time>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Delegación de eventos para botones "Escuchar"
+      list.addEventListener('click', e => {
+        const btn = e.target.closest('.play-btn');
+        if (!btn) return;
+        const titulo = btn.dataset.titulo;
+        console.log(`[Podcast] Reproduciendo: "${titulo}"`);
+        showToast(`Reproduciendo: ${titulo}`, 'info', 3000);
+
+        // Efecto visual breve en el botón
+        btn.textContent = 'Reproduciendo...';
+        btn.disabled = true;
+        btn.classList.add('opacity-70');
+        setTimeout(() => {
+          btn.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg> Escuchar`;
+          btn.disabled = false;
+          btn.classList.remove('opacity-70');
+        }, 2500);
+      });
+    }
+
+    // ─── 5. GALERÍA DE REPORTAJES ───
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+
+      grid.innerHTML = REPORTAJES.map(r => `
+        <div class="reportaje-card ${r.tall ? 'md:row-span-2' : ''}" aria-label="${r.titulo}">
+          <img src="${r.imagen}" alt="${r.titulo}: ${r.pie}" loading="lazy">
+          <div class="reportaje-overlay">
+            <span class="inline-block self-start px-2.5 py-0.5 mb-2 text-[0.6rem] font-bold uppercase tracking-wider text-terracota-light bg-terracota/25 rounded-full">${r.subtitulo}</span>
+            <h3 class="font-serif font-bold text-lg sm:text-xl text-hueso leading-tight mb-1">${r.titulo}</h3>
+            <p class="text-hueso/60 text-xs sm:text-sm leading-relaxed line-clamp-2">${r.pie}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ─── 6. NEWSLETTER ───
+    function initNewsletter() {
+      const form = document.getElementById('newsletter-form');
+      const input = document.getElementById('nl-email');
+      const msg = document.getElementById('nl-msg');
+      if (!form || !input || !msg) return;
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = input.value.trim();
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        msg.classList.add('hidden');
+        msg.classList.remove('text-terracota-light', 'text-emerald-300');
+
+        if (!email) {
+          msg.textContent = 'Ingresa tu correo electrónico.';
+          msg.classList.add('text-terracota-light');
+          msg.classList.remove('hidden');
+          input.focus();
+          return;
+        }
+
+        if (!regex.test(email)) {
+          msg.textContent = 'El formato del correo no es válido.';
+          msg.classList.add('text-terracota-light');
+          msg.classList.remove('hidden');
+          input.focus();
+          return;
+        }
+
+        msg.textContent = 'Te has suscrito correctamente. Bienvenido.';
+        msg.classList.add('text-emerald-300');
+        msg.classList.remove('hidden');
+        input.value = '';
+        showToast('Suscripción exitosa. Revisa tu correo.', 'success');
+        setTimeout(() => msg.classList.add('hidden'), 5000);
+      });
+    }
+
+    // ─── 7. CONTADORES ANIMADOS ───
+    function initCounters() {
+      const counters = document.querySelectorAll('.counter');
+      if (!counters.length) return;
+
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          let cur = 0;
+          const step = Math.max(1, Math.ceil(target / 60));
+
+          (function tick() {
+            cur += step;
+            if (cur >= target) { el.textContent = target; obs.unobserve(el); return; }
+            el.textContent = cur;
+            requestAnimationFrame(tick);
+          })();
+        });
+      }, { threshold: 0.4 });
+
+      counters.forEach(c => obs.observe(c));
+    }
+
+    // ─── 8. SCROLL REVEAL ───
+    function initReveal() {
+      const sections = document.querySelectorAll('#publicaciones, #podcasts, #reportajes, #about');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+
+      sections.forEach(s => {
+        s.style.opacity = '0';
+        s.style.transform = 'translateY(30px)';
+        s.style.transition = 'opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1)';
+        obs.observe(s);
+      });
+    }
+
+    // ─── INICIALIZACIÓN ───
+    document.addEventListener('DOMContentLoaded', () => {
+      initMenu();
+      initHeaderScroll();
+      renderArticulos('todas');
+      initFiltros();
+      renderPodcasts();
+      renderGallery();
+      initNewsletter();
+      initCounters();
+      initReveal();
+    });
+  </script>
+</body>
+</html>
